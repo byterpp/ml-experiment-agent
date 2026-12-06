@@ -1,5 +1,7 @@
 # ml-experiment-agent
 
+[![tests](https://github.com/byterpp/ml-experiment-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/byterpp/ml-experiment-agent/actions/workflows/ci.yml)
+
 An LLM agent that answers questions about neural network training runs:
 *"Which run is best?"*, *"Why did this one diverge?"*, *"When should I have stopped training?"*.
 
