@@ -1,0 +1,12 @@
+{"id": "best_acc", "question": "Which run achieved the highest validation accuracy, and what was it?", "must_contain": ["dropout0.3_lr1e-3", "0.89"], "must_use_tools": ["compare_runs"]}
+{"id": "best_loss", "question": "Rank the runs by validation loss.", "must_contain": ["dropout0.3_lr1e-3", "baseline_lr1e-3"], "must_use_tools": ["compare_runs"]}
+{"id": "worst", "question": "Which run performed worst on val_acc?", "must_contain": ["high_lr1e-1"], "must_use_tools": ["compare_runs"]}
+{"id": "diverge", "question": "What went wrong with the high learning rate run?", "must_contain_any": ["diverg", "NaN", "exploded"], "must_use_tools": ["detect_issues"]}
+{"id": "overfit", "question": "Is no_dropout_lr1e-3 overfitting? When should I have stopped training?", "must_contain": ["7"], "must_contain_any": ["overfit"], "must_use_tools": ["detect_issues"]}
+{"id": "underfit", "question": "Why is small_lr1e-5 so much worse than the others?", "must_contain_any": ["learning rate", "lr"], "must_use_tools": ["detect_issues"]}
+{"id": "healthy", "question": "Does the baseline run have any training problems?", "must_contain_any": ["no ", "healthy", "doesn't", "does not"], "must_use_tools": ["detect_issues"]}
+{"id": "dropout_effect", "question": "Did increasing dropout help? Compare runs that differ only in dropout.", "must_contain": ["dropout0.3_lr1e-3"], "must_use_tools": ["list_runs"]}
+{"id": "fuzzy_name", "question": "Summarise the baseline run.", "must_contain": ["baseline_lr1e-3"], "must_use_tools": ["get_run_summary"]}
+{"id": "unknown_metric", "question": "Which run has the best F1 score?", "must_contain_any": ["F1", "f1", "not logged", "no f1", "not available", "doesn't", "don't"], "must_not_contain": ["F1 score of 0."]}
+{"id": "plot", "question": "Plot validation loss for all runs.", "must_contain": ["val_loss.png"], "must_use_tools": ["plot_metric"]}
+{"id": "config", "question": "What optimizer did the high_lr1e-1 run use?", "must_contain_any": ["sgd", "SGD"], "must_use_tools": []}
